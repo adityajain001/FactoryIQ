@@ -1,0 +1,55 @@
+
+{
+    "M01": {
+        "temperature": 95,
+        "vibration": 8.2,
+        "airflow": 92,
+        "motor_load": 78,
+        "maintenance": "Bearing lubrication overdue by 45 days.",
+        "manual": {
+            "max_temperature": 80,
+            "max_vibration": 4.5,
+            "min_airflow": 80,
+            "max_motor_load": 100
+        }
+    },
+    "M02": {
+        "temperature": 65,
+        "vibration": 2.1,
+        "airflow": 95,
+        "motor_load": 72,
+        "maintenance": "Routine maintenance completed yesterday.",
+        "manual": {
+            "max_temperature": 85,
+            "max_vibration": 4.5,
+            "min_airflow": 80,
+            "max_motor_load": 100
+        }
+    },
+    "M03": {
+        "temperature": 72,
+        "vibration": 3.2,
+        "airflow": 90,
+        "motor_load": 85,
+        "maintenance": "Cooling fan replaced 10 days ago.",
+        "manual": {
+            "max_temperature": 90,
+            "max_vibration": 5.0,
+            "min_airflow": 80,
+            "max_motor_load": 100
+        }
+    },
+    "M04": {
+        "temperature": 98,
+        "vibration": 2.4,
+        "airflow": 35,
+        "motor_load": 75,
+        "maintenance": "Cooling filter replacement overdue.",
+        "manual": {
+            "max_temperature": 80,
+            "max_vibration": 4.5,
+            "min_airflow": 80,
+            "max_motor_load": 100
+        }
+    }
+}
