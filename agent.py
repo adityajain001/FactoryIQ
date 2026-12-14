@@ -123,6 +123,54 @@ def get_fleet_overview() -> str:
         "machines": machines
     })
 
+from sensor_history import simulate_history
+
+def get_sensor_history(machine_id: str) -> str:
+    """Retrieves simulated hourly historical sensor
+    readings for a machine over the past 24 hours."""
+
+    mid = normalize_machine_id(machine_id)
+
+    log_tool_call("get_sensor_history", mid)
+
+    machine = machines.get(mid)
+
+    if machine is None:
+        return "Machine not found."
+
+    manual = machine["manual"]
+
+    parameters = {
+        "temperature": ("max_temperature", "max"),
+        "vibration": ("max_vibration", "max"),
+        "airflow": ("min_airflow", "min"),
+        "motor_load": ("max_motor_load", "max")
+    }
+
+    history = {}
+
+    for key, (limit_key, direction) in parameters.items():
+
+        history[key] = {
+            "readings": simulate_history(
+                mid,
+                key,
+                machine[key],
+                manual[limit_key],
+                direction
+            ),
+            "operating_limit": manual[limit_key],
+            "limit_type": direction
+        }
+
+    return json.dumps({
+        "machine_id": mid,
+        "data_type": "Illustrative simulated history",
+        "hours_relative_to_snapshot": list(range(-23, 1)),
+        "units": UNITS,
+        "sensor_history": history
+    })
+
 SYSTEM_PROMPT = """
 You are FactoryIQ, an industrial incident
 investigation agent.
@@ -154,6 +202,15 @@ the diagnostic tools. Never infer or invent units.
 Do not assume that a reported fault actually exists.
 16. Treat probable root causes as hypotheses requiring
 physical verification, not confirmed diagnoses.
+17. Use get_sensor_history when investigating historical
+trends, changes over time or threshold crossings.
+
+18. Historical sensor readings are simulated. Never
+present them as actual recorded industrial telemetry.
+
+19. Temporal correlations do not establish causation.
+Treat diagnostic explanations as hypotheses requiring
+physical verification.
 
 All machine data is simulated. You are a decision-support
 system, not a machine control system.
@@ -184,7 +241,8 @@ def investigate(query: str) -> tuple[str, list]:
                     get_maintenance_history,
                     get_machine_manual,
                     get_diagnostic_readings,
-                    get_fleet_overview
+                    get_fleet_overview,
+                    get_sensor_history
                 ]
             )
         )
