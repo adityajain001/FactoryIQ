@@ -1,3 +1,36 @@
+## FactoryIQ v1.1 — Industrial Intelligence Platform
+
+Originally developed during the Agent Stack 48 hackathon, FactoryIQ has evolved into an interactive industrial intelligence and autonomous incident investigation platform.
+
+**Live Applications**
+- Upgraded version: https://factoryiq-v2.streamlit.app/
+- Original hackathon version: https://factoryiq.streamlit.app/
+
+### What's new in v1.1
+
+- Redesigned industrial dashboard with six functional navigation sections.
+- Searchable and filterable fleet inventory supporting variable numbers of machines.
+- Deterministic anomaly detection across four sensor parameters.
+- Interactive historical sensor charts with operating thresholds.
+- Six autonomous diagnostic tools, including historical sensor retrieval.
+- Shared sensor history module ensuring consistent data across the dashboard and agent.
+- Historical trend analysis and threshold-crossing investigations.
+- Persistent AI investigation panel with session-based history.
+- Expandable investigation reports and downloadable results.
+- Automated required-tool evaluation framework.
+
+### v1.1 Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Test queries | 7 |
+| Execution success rate | 100% |
+| Required-tool pass rate | 100% |
+| Execution failures | 0 |
+
+The benchmark validates required-tool invocation across general knowledge, sensor retrieval, diagnostic investigation, fleet analysis and historical reasoning tasks.
+
+The prototype uses synthetic industrial data. These results do not establish overall diagnostic accuracy or production readiness.
 
 # FactoryIQ
 
